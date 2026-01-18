@@ -1,0 +1,28 @@
+ROADMAP (CLEAN & LOGICAL)
+🔥 Phase 1 — High Impact (next)
+
+These give the biggest visible upgrade with reasonable effort:
+
+🌙 Dark mode toggle
+
+📖 Single post reading page (focus mode)
+
+💬 Comments system
+
+⏳ Proper loading & error states
+
+✨ Phase 2 — Nice Polishing
+
+These make the app feel smooth and premium:
+5. ✨ Subtle animations
+6. 🔍 Search & filters
+7. 🏷️ Tags / categories
+8. Empty states & microcopy
+
+🚀 Phase 3 — Advanced / Standout
+
+These turn it into a portfolio killer:
+9. 💾 Autosave drafts
+10. ❤️ Likes / bookmarks
+11. 🖼️ Image upload in editor
+12. 🚀 Deployment + env config
