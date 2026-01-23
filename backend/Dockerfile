@@ -4,12 +4,12 @@ WORKDIR /app
 
 # Copy the solution file and restore dependencies
 COPY backend/BLOG.sln .
-COPY backend/Blog.Api/*.csproj ./Blog.Api/
+COPY backend/Blog.Api/ ./backend/Blog.Api/
 RUN dotnet restore BLOG.sln
 
 # Copy the rest of the application files
-COPY backend/. .
-WORKDIR /app/Blog.Api
+COPY backend/ ./backend/
+WORKDIR /app/backend/Blog.Api
 RUN dotnet publish -c release -o /out --no-restore
 
 # Use the official ASP.NET Core runtime image to run the application
