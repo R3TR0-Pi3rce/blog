@@ -118,6 +118,17 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+// Apply migrations on startup
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    var databaseUrl = Environment.GetEnvironmentVariable("DATABASE_URL");
+    if (!string.IsNullOrEmpty(databaseUrl)) // Only migrate in production-like environments
+    {
+        dbContext.Database.Migrate();
+    }
+}
+
 // =======================
 // Middleware pipeline
 // =======================
