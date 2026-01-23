@@ -3,12 +3,12 @@ FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /app
 
 # Copy the solution file and restore dependencies
-COPY BLOG.sln .
-COPY Blog.Api/*.csproj ./Blog.Api/
+COPY backend/BLOG.sln .
+COPY backend/Blog.Api/*.csproj ./Blog.Api/
 RUN dotnet restore BLOG.sln
 
 # Copy the rest of the application files
-COPY . .
+COPY backend/. .
 WORKDIR /app/Blog.Api
 RUN dotnet publish -c release -o /out --no-restore
 
