@@ -7,8 +7,7 @@ COPY backend/BLOG.sln .
 COPY backend/Blog.Api/ ./backend/Blog.Api/
 RUN dotnet restore BLOG.sln
 
-# Copy the rest of the application files
-COPY backend/ ./backend/
+# Publish the application
 WORKDIR /app/backend/Blog.Api
 RUN dotnet publish -c release -o /out --no-restore
 
