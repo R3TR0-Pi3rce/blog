@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Blog.Api.Helpers;
+using Npgsql;
 
 
 
@@ -66,8 +67,21 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
     if (!string.IsNullOrEmpty(databaseUrl))
     {
-        // Use PostgreSQL in production
-        options.UseNpgsql(databaseUrl);
+        // Use PostgreSQL in production - parse the DATABASE_URL from Render
+        var databaseUri = new Uri(databaseUrl);
+        var userInfo = databaseUri.UserInfo.Split(':');
+
+        var connBuilder = new NpgsqlConnectionStringBuilder
+        {
+            Host = databaseUri.Host,
+            Port = databaseUri.Port,
+            Username = userInfo[0],
+            Password = userInfo[1],
+            Database = databaseUri.LocalPath.TrimStart('/'),
+            SslMode = SslMode.Prefer,
+            TrustServerCertificate = true
+        };
+        options.UseNpgsql(connBuilder.ConnectionString);
     }
     else
     {
