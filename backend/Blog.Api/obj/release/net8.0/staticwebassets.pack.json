@@ -1,0 +1,25 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\adity\\OneDrive\\Desktop\\BLOG\\backend\\Blog.Api\\wwwroot\\uploads\\916f6e2b-cb7c-436f-8563-e78d7305a573.png",
+      "PackagePath": "staticwebassets\\uploads\\916f6e2b-cb7c-436f-8563-e78d7305a573.png"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.Blog.Api.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.build.Blog.Api.props",
+      "PackagePath": "build\\Blog.Api.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.Blog.Api.props",
+      "PackagePath": "buildMultiTargeting\\Blog.Api.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.buildTransitive.Blog.Api.props",
+      "PackagePath": "buildTransitive\\Blog.Api.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

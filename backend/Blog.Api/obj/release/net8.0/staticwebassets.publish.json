@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "yCrCF5a74beeKYCtPUe0JRkHiqrJoiNcrpJGgI2J3hs=",
+  "Source": "Blog.Api",
+  "BasePath": "_content/Blog.Api",
+  "Mode": "Default",
+  "ManifestType": "Publish",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "Blog.Api\\wwwroot",
+      "Source": "Blog.Api",
+      "ContentRoot": "C:\\Users\\adity\\OneDrive\\Desktop\\BLOG\\backend\\Blog.Api\\wwwroot\\",
+      "BasePath": "_content/Blog.Api",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\adity\\OneDrive\\Desktop\\BLOG\\backend\\Blog.Api\\wwwroot\\uploads\\916f6e2b-cb7c-436f-8563-e78d7305a573.png",
+      "SourceId": "Blog.Api",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\adity\\OneDrive\\Desktop\\BLOG\\backend\\Blog.Api\\wwwroot\\",
+      "BasePath": "_content/Blog.Api",
+      "RelativePath": "uploads/916f6e2b-cb7c-436f-8563-e78d7305a573.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\916f6e2b-cb7c-436f-8563-e78d7305a573.png"
+    }
+  ]
+}

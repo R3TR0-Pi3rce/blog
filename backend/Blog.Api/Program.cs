@@ -58,10 +58,22 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 
-// Add DbContext (SQLite)
+// Add DbContext (PostgreSQL for Production, SQLite for Development)
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
-    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"));
+    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+    var databaseUrl = Environment.GetEnvironmentVariable("DATABASE_URL");
+
+    if (!string.IsNullOrEmpty(databaseUrl))
+    {
+        // Use PostgreSQL in production
+        options.UseNpgsql(databaseUrl);
+    }
+    else
+    {
+        // Use SQLite in development
+        options.UseSqlite(connectionString);
+    }
 });
 
 builder.Services.AddSingleton<JwtHelper>();
@@ -89,14 +101,11 @@ builder.Services.AddAuthentication(options =>
 
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowFrontend",
+    options.AddPolicy("AllowAll",
         policy =>
         {
             policy
-                .WithOrigins(
-                    "http://localhost:5173",
-                    "https://your-frontend.netlify.app"
-                )
+                .AllowAnyOrigin()
                 .AllowAnyHeader()
                 .AllowAnyMethod();
         });
@@ -119,7 +128,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseCors("AllowFrontend");
+app.UseCors("AllowAll");
 
 
 app.UseHttpsRedirection();
@@ -128,6 +137,9 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseStaticFiles();
+
+// Serve the frontend for any path not handled by the API
+app.MapFallbackToFile("index.html");
 
 
 // Map controllers

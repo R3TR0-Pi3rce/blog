@@ -1,26 +1,19 @@
-# -------- BUILD STAGE --------
+# Use the official .NET SDK image to build the application
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /app
 
-# Copy solution and restore dependencies
-COPY *.sln .
+# Copy the solution file and restore dependencies
+COPY BLOG.sln .
 COPY Blog.Api/*.csproj ./Blog.Api/
-RUN dotnet restore
+RUN dotnet restore BLOG.sln
 
-# Copy everything else and build
+# Copy the rest of the application files
 COPY . .
 WORKDIR /app/Blog.Api
-RUN dotnet publish -c Release -o /out
+RUN dotnet publish -c release -o /out --no-restore
 
-# -------- RUNTIME STAGE --------
+# Use the official ASP.NET Core runtime image to run the application
 FROM mcr.microsoft.com/dotnet/aspnet:8.0
 WORKDIR /app
-
 COPY --from=build /out .
-
-# Render uses PORT env variable
-ENV ASPNETCORE_URLS=http://+:${PORT}
-
-EXPOSE 8080
-
 ENTRYPOINT ["dotnet", "Blog.Api.dll"]
