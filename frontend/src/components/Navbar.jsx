@@ -1,94 +1,61 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
+import { Sun, Moon, LogOut, User as UserIcon, PenSquare } from "lucide-react";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
 
-  const initial =
-    user?.username?.charAt(0)?.toUpperCase() ?? "👤";
+  const initial = user?.username?.charAt(0)?.toUpperCase() ?? <UserIcon size={16} />;
 
   return (
-    <nav
-      style={{
-        background: "var(--card)",
-        borderBottom: "1px solid var(--border)",
-        padding: "14px 24px",
-      }}
-    >
-      <div
-        style={{
-          maxWidth: "1100px",
-          margin: "0 auto",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
+    <header className="navbar-container">
+      <nav className="navbar">
         {/* Logo */}
-        <Link to="/" style={{ fontWeight: "700", fontSize: "1.2rem" }}>
-          ✒️ MyBlog
+        <Link to="/" className="navbar-logo">
+          ✒️ Quill
         </Link>
 
         {/* Right side */}
-        <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
-          {/* 🌙 Theme toggle */}
-          <button className="secondary" onClick={toggleTheme}>
-            {theme === "light" ? "Dark" : "Light"}
-          </button>
+        <div className="navbar-right">
+          {/* Write (only when logged in) */}
+          {user && (
+            <NavLink to="/create" className="navbar-link">
+              <PenSquare size={18} />
+              <span>Write</span>
+            </NavLink>
+          )}
 
-          {/* ✍️ Write (only when logged in) */}
-          {user && <Link to="/create">Write</Link>}
+          {/* 🌙 Theme toggle */}
+          <button onClick={toggleTheme} className="navbar-icon-button" aria-label="Toggle theme">
+            {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
+          </button>
 
           {/* 👤 Profile / Auth */}
           {!user ? (
-            <div style={{ display: "flex", gap: "10px" }}>
-              <Link to="/login">Login</Link>
-              <Link to="/register">Register</Link>
+            <div className="navbar-auth-links">
+              <NavLink to="/login" className="navbar-link">
+                Login
+              </NavLink>
+              <NavLink to="/register" className="navbar-button-link">
+                Register
+              </NavLink>
             </div>
           ) : (
-            <>
-              <Link
-                to={`/users/${user.username}`}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  padding: "6px 10px",
-                  borderRadius: "999px",
-                  background: "var(--bg)",
-                  border: "1px solid var(--border)",
-                  fontSize: "0.9rem",
-                  fontWeight: "500",
-                }}
-              >
-                <div
-                  style={{
-                    width: "28px",
-                    height: "28px",
-                    borderRadius: "50%",
-                    background: "var(--primary)",
-                    color: "white",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "0.8rem",
-                    fontWeight: "600",
-                  }}
-                >
-                  {initial}
-                </div>
-                {user.username}
-              </Link>
-
-              <button className="secondary" onClick={logout}>
-                Logout
+            <div className="navbar-user-section">
+              <NavLink to={`/users/${user.username}`} className="navbar-profile-link">
+                <div className="navbar-avatar">{initial}</div>
+                <span>{user.username}</span>
+              </NavLink>
+              <button onClick={logout} className="navbar-icon-button" aria-label="Logout">
+                <LogOut size={20} />
               </button>
-            </>
+            </div>
           )}
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }
+

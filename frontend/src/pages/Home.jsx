@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { getPosts, deletePost, updatePost } from "../api/postsApi";
-import { useAuth } from "../context/AuthContext";
 import RichTextEditor from "../components/RichTextEditor";
 import Loader from "../components/Loader";
 import ErrorState from "../components/ErrorState";
+import PostCard from "../components/PostCard";
+import { Search } from "lucide-react";
 
 export default function Home() {
   const [posts, setPosts] = useState([]);
@@ -15,8 +15,6 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
-  const { user } = useAuth();
 
   useEffect(() => {
     getPosts()
@@ -82,53 +80,45 @@ export default function Home() {
   if (error) return <ErrorState message={error} />;
 
   return (
-    <div style={{ maxWidth: "900px", margin: "40px auto", padding: "0 16px" }}>
-      <h1 style={{ textAlign: "center", marginBottom: "20px" }}>
-        📝 Recent Posts
-      </h1>
-
-      {/* 🔍 SEARCH BAR */}
-      <input
-        placeholder="Search posts, authors, or content..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        style={{
-          marginBottom: "28px",
-          background: "var(--card)",
-        }}
-      />
+    <div className="home-container">
+      <header className="home-header">
+        <h1>Recent Posts</h1>
+        <div className="search-bar">
+          <Search size={20} />
+          <input
+            placeholder="Search posts, authors, or content..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+      </header>
 
       {filteredPosts.length === 0 && (
-        <p style={{ textAlign: "center", color: "var(--muted)" }}>
-          {search ? "No matching posts found." : "No posts yet. Be the first to write ✨"}
-        </p>
+        <div className="empty-state">
+          <h2>
+            {search ? "No matching posts found." : "No posts yet. Be the first to write ✨"}
+          </h2>
+          <p>
+            {search
+              ? "Try a different search term to find what you're looking for."
+              : "Click the 'Write' button in the navigation to share your thoughts."}
+          </p>
+        </div>
       )}
 
-      {filteredPosts.map((post) => (
-        <article
-          key={post.id}
-          className="page-fade"
-          style={{
-            background: "var(--card)",
-            borderRadius: "var(--radius)",
-            padding: "28px",
-            marginBottom: "28px",
-            boxShadow: "0 10px 25px rgba(0,0,0,0.05)",
-          }}
-        >
-          {editingPostId === post.id ? (
-            <>
+      <div className="posts-grid">
+        {filteredPosts.map((post) =>
+          editingPostId === post.id ? (
+            <div
+              key={post.id}
+              className="edit-form"
+            >
               {/* ✏️ EDIT MODE */}
               <input
                 value={editTitle}
                 onChange={(e) => setEditTitle(e.target.value)}
                 placeholder="Post title"
-                style={{
-                  width: "100%",
-                  fontSize: "1.4rem",
-                  fontWeight: "600",
-                  marginBottom: "12px",
-                }}
+                className="edit-form-title"
               />
 
               <RichTextEditor
@@ -136,87 +126,24 @@ export default function Home() {
                 onChange={setEditContent}
               />
 
-              <div style={{ display: "flex", gap: "10px", marginTop: "16px" }}>
+              <div className="edit-form-actions">
                 <button onClick={() => saveEdit(post.id)}>Save</button>
                 <button className="secondary" onClick={cancelEdit}>
                   Cancel
                 </button>
               </div>
-            </>
+            </div>
           ) : (
-            <>
-              {/* 📖 READ MODE */}
-              <h2 style={{ marginBottom: "6px" }}>
-                <Link
-                  to={`/posts/${post.id}`}
-                  style={{ color: "inherit", textDecoration: "none" }}
-                >
-                  {post.title}
-                </Link>
-              </h2>
-
-              <div
-                style={{
-                  color: "var(--muted)",
-                  fontSize: "0.85rem",
-                  marginBottom: "14px",
-                }}
-              >
-                By{" "}
-                <Link
-                  to={`/users/${post.authorUsername}`}
-                  style={{
-                    color: "var(--primary)",
-                    textDecoration: "none",
-                    fontWeight: "500",
-                  }}
-                >
-                  {post.authorUsername}
-                </Link>{" "}
-                · {new Date(post.createdAt).toLocaleDateString()}
-              </div>
-
-              <div
-                dangerouslySetInnerHTML={{
-                  __html: post.content.substring(0, 300) + "...",
-                }}
-                style={{ lineHeight: "1.7" }}
-              />
-
-              <Link
-                to={`/posts/${post.id}`}
-                style={{
-                  display: "inline-block",
-                  marginTop: "12px",
-                  color: "var(--primary)",
-                  fontSize: "0.9rem",
-                }}
-              >
-                Read more →
-              </Link>
-
-              {user && user.username === post.authorUsername && (
-                <div
-                  style={{
-                    display: "flex",
-                    gap: "12px",
-                    marginTop: "20px",
-                  }}
-                >
-                  <button onClick={() => startEdit(post)}>Edit</button>
-                  <button
-                    className="secondary"
-                    onClick={() => handleDelete(post.id)}
-                    style={{ color: "#b91c1c" }}
-                  >
-                    Delete
-                  </button>
-                </div>
-              )}
-            </>
-          )}
-        </article>
-      ))}
+            <PostCard
+              key={post.id}
+              post={post}
+              onEdit={startEdit}
+              onDelete={handleDelete}
+            />
+          )
+        )}
+      </div>
     </div>
   );
 }
+
