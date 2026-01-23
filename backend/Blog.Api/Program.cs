@@ -70,16 +70,16 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
         // Use PostgreSQL in production - parse the DATABASE_URL from Render
         var databaseUri = new Uri(databaseUrl);
         var userInfo = databaseUri.UserInfo.Split(':');
+        var port = databaseUri.Port > 0 ? databaseUri.Port : 5432;
 
         var connBuilder = new NpgsqlConnectionStringBuilder
         {
             Host = databaseUri.Host,
-            Port = databaseUri.Port,
+            Port = port,
             Username = userInfo[0],
             Password = userInfo[1],
             Database = databaseUri.LocalPath.TrimStart('/'),
-            SslMode = SslMode.Prefer,
-            TrustServerCertificate = true
+            SslMode = SslMode.Prefer
         };
         options.UseNpgsql(connBuilder.ConnectionString);
     }
